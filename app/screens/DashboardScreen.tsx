@@ -1,24 +1,15 @@
 import React from 'react';
-import { View, Text, StyleSheet, Button } from 'react-native';
+import { View, Text, Button } from 'react-native';
+import { useAuth } from '../../context/AuthContext';
 
-const DashboardScreen = ({ navigation }) => {
+const DashboardScreen = () => {
+  const { logout } = useAuth();
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Dashboard Screen</Text>
-      <Button title="Manage Products" onPress={() => navigation.navigate('ProductManagement')} />
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <Text>Manager Dashboard</Text>
+      <Button title="Logout" onPress={logout} />
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 24,
-  },
-});
 
 export default DashboardScreen;

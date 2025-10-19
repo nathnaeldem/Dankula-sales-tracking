@@ -1,23 +1,15 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, Button } from 'react-native';
+import { useAuth } from '../../context/AuthContext';
 
 const SalesScreen = () => {
+  const { logout } = useAuth();
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Sales Screen</Text>
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <Text>Sales Screen</Text>
+      <Button title="Logout" onPress={logout} />
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 24,
-  },
-});
 
 export default SalesScreen;
